@@ -61,7 +61,20 @@ export const serviceColors = ["bg-white", "bg-mint", "bg-sun"];
 
 // Project links. Override the store URL per environment with TIGERS_STORE_URL.
 export const tigersStoreUrl =
-  process.env.TIGERS_STORE_URL ?? "https://tigers-store.dx.devtigers.net";
+  process.env.TIGERS_STORE_URL ?? "https://store.tigers.build";
+
+/**
+ * The store's address for a link visitors click, tagged so the store's Umami can tell which link on this site
+ * brought them. `placement` names the link, e.g. "hero". Structured data keeps the plain `tigersStoreUrl`.
+ */
+export function tigersStoreLink(placement: string) {
+  const url = new URL(tigersStoreUrl);
+  url.searchParams.set("utm_source", "tigers-studio");
+  url.searchParams.set("utm_medium", "referral");
+  url.searchParams.set("utm_campaign", "tigers-store-case-study");
+  url.searchParams.set("utm_content", placement);
+  return url.href;
+}
 
 // `href` starting with http opens in a new tab; "#contact" for unreleased work.
 // `caseStudy` (a path under /[lang]) makes the card open that page instead of `href`.

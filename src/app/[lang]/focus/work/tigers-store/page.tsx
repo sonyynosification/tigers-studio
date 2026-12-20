@@ -4,7 +4,7 @@ import { FocusFooter } from "@/components/focus/FocusFooter";
 import { FocusHeader } from "@/components/focus/FocusHeader";
 import { StepIcon, StoreWire } from "@/components/focus/illustrations";
 import { Eyebrow, Heading, lift, tile } from "@/components/focus/bento";
-import { tigersStoreUrl } from "@/content/site";
+import { tigersStoreLink, tigersStoreUrl } from "@/content/site";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { TIGERS_STORE_PATH, tigersStoreJsonLd, tigersStoreMetadata } from "@/lib/tigers-store-case-study";
@@ -23,7 +23,7 @@ export default async function FocusTigersStoreCaseStudy() {
   const [lang, dict] = await Promise.all([getLocale(), getDictionary()]);
   const c = dict.caseStudy;
   const t = c.tigersStore;
-  const visit = { href: tigersStoreUrl, target: "_blank", rel: "noopener" } as const;
+  const visit = (placement: string) => ({ href: tigersStoreLink(`focus-${placement}`), target: "_blank", rel: "noopener" });
   const visitLabel = (
     <>
       {t.visit} <span aria-hidden>↗</span>
@@ -67,7 +67,7 @@ export default async function FocusTigersStoreCaseStudy() {
                 <p className="mt-5 max-w-[52ch] text-[16px] leading-relaxed text-bt-muted">{t.lead}</p>
               </div>
               <div className="flex flex-wrap gap-3">
-                <a {...visit} className={`${pill} bg-bt-ink text-bt-paper hover:bg-black`}>
+                <a {...visit("hero")} className={`${pill} bg-bt-ink text-bt-paper hover:bg-black`}>
                   {visitLabel}
                 </a>
                 <a href={`/${lang}#contact`} className={`${pill} border border-bt-line hover:border-bt-ink`}>
@@ -76,7 +76,7 @@ export default async function FocusTigersStoreCaseStudy() {
               </div>
             </div>
 
-            <a {...visit} className={`${tile} ${lift} group flex flex-col justify-between gap-6 bg-bt-lilac`}>
+            <a {...visit("preview")} className={`${tile} ${lift} group flex flex-col justify-between gap-6 bg-bt-lilac`}>
               <span className="flex items-center justify-between">
                 <Eyebrow>{dict.focus.work.items.tigersStore.kind}</Eyebrow>
                 <span aria-hidden className="text-lg transition-transform group-hover:-rotate-45">→</span>
@@ -157,7 +157,7 @@ export default async function FocusTigersStoreCaseStudy() {
           </div>
           <div className="flex shrink-0 flex-wrap gap-3">
             <a href={`/${lang}#contact`} className={`${pill} bg-tiger text-bt-ink hover:bg-tiger-dark`}>{t.cta.contact}</a>
-            <a {...visit} className={`${pill} border border-white/25 hover:border-white`}>
+            <a {...visit("footer")} className={`${pill} border border-white/25 hover:border-white`}>
               {visitLabel}
             </a>
           </div>

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { ButtonLink, SectionHeading, Sticker, Tape } from "@/components/ui/chunky";
-import { tigersStoreUrl } from "@/content/site";
+import { tigersStoreLink, tigersStoreUrl } from "@/content/site";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { TIGERS_STORE_PATH, tigersStoreJsonLd, tigersStoreMetadata } from "@/lib/tigers-store-case-study";
@@ -19,7 +19,7 @@ export default async function TigersStoreCaseStudy() {
   const [lang, dict] = await Promise.all([getLocale(), getDictionary()]);
   const c = dict.caseStudy;
   const t = c.tigersStore;
-  const visitProps = { href: tigersStoreUrl, target: "_blank", rel: "noopener" } as const;
+  const visitProps = (placement: string) => ({ href: tigersStoreLink(placement), target: "_blank", rel: "noopener" });
 
   return (
     <>
@@ -52,7 +52,7 @@ export default async function TigersStoreCaseStudy() {
           </h1>
           <p className="mt-6 max-w-[56ch] text-lg font-medium md:text-xl">{t.lead}</p>
           <div className="mt-8 flex flex-wrap gap-4">
-            <ButtonLink {...visitProps}>
+            <ButtonLink {...visitProps("hero")}>
               {t.visit} <span aria-hidden>↗</span>
               <span className="sr-only"> {t.newTab}</span>
             </ButtonLink>
@@ -61,7 +61,7 @@ export default async function TigersStoreCaseStudy() {
 
           {/* Browser-window mock that links to the live product */}
           <a
-            {...visitProps}
+            {...visitProps("preview")}
             className="group border-chunk shadow-chunk-lg mt-14 block overflow-hidden rounded-[18px] bg-lilac p-6 sm:p-10"
           >
             <div className="border-chunk mx-auto max-w-3xl rounded-lg bg-white transition group-hover:-translate-y-1">
@@ -163,7 +163,7 @@ export default async function TigersStoreCaseStudy() {
             <p className="mt-4 max-w-[52ch] text-lg font-medium">{t.cta.body}</p>
             <div className="mt-8 flex flex-wrap gap-4">
               <ButtonLink href={`/${lang}#contact`} tone="ink">{t.cta.contact}</ButtonLink>
-              <ButtonLink {...visitProps} tone="white">
+              <ButtonLink {...visitProps("footer")} tone="white">
                 {t.visit} <span aria-hidden>↗</span>
                 <span className="sr-only"> {t.newTab}</span>
               </ButtonLink>
