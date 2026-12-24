@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schema.railpack.com",
+  // Ships only Next's standalone server (see `output` in next.config.ts).
+  // Railpack's defaults copy all of node_modules and mise: 1.08GB instead of 295MB.
+  "packages": { "node": "24" },
+  "steps": {
+    "build": {
+      "commands": [
+        "...",
+        // Next leaves these two folders out of the standalone output.
+        "cp -r public .next/standalone/public",
+        "cp -r .next/static .next/standalone/.next/static"
+      ]
+    }
+  },
+  "deploy": {
+    // Plain Node instead of Railpack's runtime image. Keep its major version in step with "packages".
+    "base": { "image": "node:24-slim" },
+    // No "..." here on purpose: it would add node_modules and mise back.
+    "inputs": [{ "step": "build", "include": [".next/standalone"] }],
+    // Docker defaults HOSTNAME to the container ID, which server.js would bind to.
+    "variables": { "HOSTNAME": "0.0.0.0" },
+    "startCommand": "node .next/standalone/server.js"
+  }
+}
