@@ -13,10 +13,12 @@ export const site = {
    * Self-hosted Umami (Upwind: tigers-store/umami). The website ID is public (it is
    * in every page's HTML). Umami only counts visits on `domains`, so local dev and
    * the Upwind preview address stay out of the stats.
+   * Override with UMAMI_HOST and UMAMI_WEBSITE_ID. Pages are prerendered, so these are
+   * read at build time: rebuild after changing them.
    */
   analytics: {
-    host: "https://tigers-analytics.dx.devtigers.net",
-    websiteId: "1522fbf0-5f4a-45ee-9494-e4f5b5f29033",
+    host: process.env.UMAMI_HOST || "https://tigers-analytics.dx.devtigers.net",
+    websiteId: process.env.UMAMI_WEBSITE_ID || "1522fbf0-5f4a-45ee-9494-e4f5b5f29033",
     domains: "tigers.build",
   },
   /** Legal company details shown in the footer and in the structured data. */
