@@ -163,7 +163,10 @@ export const vi: Dictionary = {
   },
   footer: {
     email: "Email",
-    taxId: "MST",
+    taxId: "Mã số thuế",
+    address: "Địa chỉ",
+    phone: "Điện thoại",
+    telegram: "Telegram",
     madeWith: "Làm bằng cái tâm (và vài cái sọc) tại một studio nhỏ.",
   },
   themeToggle: {

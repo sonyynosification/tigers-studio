@@ -159,7 +159,10 @@ export const en = {
   },
   footer: {
     email: "Email",
-    taxId: "Tax ID",
+    taxId: "Tax code",
+    address: "Address",
+    phone: "Phone",
+    telegram: "Telegram",
     madeWith: "Made with stripes in a small studio.",
   },
   themeToggle: {

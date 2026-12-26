@@ -21,9 +21,12 @@ export const site = {
     websiteId: process.env.UMAMI_WEBSITE_ID || "1522fbf0-5f4a-45ee-9494-e4f5b5f29033",
     domains: "tigers.build",
   },
-  /** Legal company details shown in the footer and in the structured data. */
+  /**
+   * Legal company details shown in the footer and in the structured data. The store shows the same ones
+   * (tigers/template-builder, src/policies/company.ts): change them in both.
+   */
   company: {
-    legalName: "TIGERS BUILD",
+    legalName: "TIGERS BUILD SOFTWARE SERVICES",
     taxId: "056092006797",
     address: {
       street: "53 Lê Đại Hành",
